@@ -1,0 +1,32 @@
+# Shared settings for all servlet services. Each service imports this file from its own application.yml
+# with: spring.config.import: classpath:payflow-common.yml
+server:
+  shutdown: graceful
+
+spring:
+  lifecycle:
+    timeout-per-shutdown-phase: 20s
+  datasource:
+    hikari:
+      connection-timeout: 3000
+      maximum-pool-size: ${DB_POOL_MAX_SIZE:10}
+  jpa:
+    open-in-view: false
+    hibernate:
+      # Schema is owned by migrations (added with the first domain module); Hibernate must never change it.
+      ddl-auto: none
+
+logging:
+  pattern:
+    level: "%5p [corr=%X{correlationId:-}]"
+
+---
+# Activate with SPRING_PROFILES_ACTIVE=json for machine-readable (ECS JSON) logs.
+spring:
+  config:
+    activate:
+      on-profile: json
+logging:
+  structured:
+    format:
+      console: ecs

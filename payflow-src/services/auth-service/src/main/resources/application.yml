@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: auth-service
+  config:
+    import: classpath:payflow-common.yml
+  datasource:
+    url: jdbc:postgresql://${POSTGRES_HOST:localhost}:${POSTGRES_PORT:5433}/auth_db
+    username: ${AUTH_DB_USERNAME:auth_app}
+    # Supplied only through the environment (see infrastructure/docker/.env.example); never committed.
+    password: ${AUTH_DB_APP_PASSWORD:}
+
+server:
+  port: ${SERVER_PORT:8081}

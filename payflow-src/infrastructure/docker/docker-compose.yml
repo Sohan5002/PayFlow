@@ -1,0 +1,39 @@
+# Local infrastructure for PayFlow. Foundation module: PostgreSQL only.
+# Redis and Kafka are added by the modules that need them.
+#
+# Usage (from the repository root):
+#   ./scripts/init-local-env.sh
+#   docker compose -f infrastructure/docker/docker-compose.yml up -d
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: payflow-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_ADMIN_USER:-payflow_admin}
+      POSTGRES_PASSWORD: ${POSTGRES_ADMIN_PASSWORD:?Set POSTGRES_ADMIN_PASSWORD in infrastructure/docker/.env (run scripts/init-local-env.sh)}
+      POSTGRES_DB: postgres
+      # Read by ../postgres/init/01-provision-databases.sh on first start only.
+      AUTH_DB_MIGRATOR_PASSWORD: ${AUTH_DB_MIGRATOR_PASSWORD:?Set AUTH_DB_MIGRATOR_PASSWORD}
+      AUTH_DB_APP_PASSWORD: ${AUTH_DB_APP_PASSWORD:?Set AUTH_DB_APP_PASSWORD}
+      WALLET_DB_MIGRATOR_PASSWORD: ${WALLET_DB_MIGRATOR_PASSWORD:?Set WALLET_DB_MIGRATOR_PASSWORD}
+      WALLET_DB_APP_PASSWORD: ${WALLET_DB_APP_PASSWORD:?Set WALLET_DB_APP_PASSWORD}
+      LEDGER_DB_MIGRATOR_PASSWORD: ${LEDGER_DB_MIGRATOR_PASSWORD:?Set LEDGER_DB_MIGRATOR_PASSWORD}
+      LEDGER_DB_APP_PASSWORD: ${LEDGER_DB_APP_PASSWORD:?Set LEDGER_DB_APP_PASSWORD}
+      TRANSACTION_DB_MIGRATOR_PASSWORD: ${TRANSACTION_DB_MIGRATOR_PASSWORD:?Set TRANSACTION_DB_MIGRATOR_PASSWORD}
+      TRANSACTION_DB_APP_PASSWORD: ${TRANSACTION_DB_APP_PASSWORD:?Set TRANSACTION_DB_APP_PASSWORD}
+    ports:
+      # Bound to localhost only: the database is not exposed to the network.
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - payflow-postgres-data:/var/lib/postgresql/data
+      - ../postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+
+volumes:
+  payflow-postgres-data:
