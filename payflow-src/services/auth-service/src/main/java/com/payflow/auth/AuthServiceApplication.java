@@ -1,10 +1,23 @@
+
 package com.payflow.auth;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.boot.context.properties.EnableConfigurationProperties;
+import org.springframework.scheduling.annotation.EnableScheduling;
 
-/** Entry point of the auth-service. Also scans com.payflow.common for the shared error, logging and health beans. */
-@SpringBootApplication(scanBasePackages = {"com.payflow.auth", "com.payflow.common"})
+import com.payflow.auth.config.AuthProperties;
+
+/**
+ * Entry point of the auth-service.
+ * Also scans com.payflow.common for shared beans.
+ */
+@SpringBootApplication(scanBasePackages = {
+        "com.payflow.auth",
+        "com.payflow.common"
+})
+@EnableConfigurationProperties(AuthProperties.class)
+@EnableScheduling
 public class AuthServiceApplication {
 
     public static void main(String[] args) {

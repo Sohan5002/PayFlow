@@ -1,5 +1,16 @@
+
 package com.payflow.auth.repository;
 
-/** Placeholder generated from FILE-IMPLEMENTATION-MAP.md. Implement only when its roadmap step is approved. */
-public interface RefreshTokenRepository {
+import com.payflow.auth.entity.RefreshToken;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.Optional;
+import java.util.UUID;
+
+public interface RefreshTokenRepository
+        extends JpaRepository<RefreshToken, UUID> {
+
+    Optional<RefreshToken> findByTokenHash(String tokenHash);
+
 }

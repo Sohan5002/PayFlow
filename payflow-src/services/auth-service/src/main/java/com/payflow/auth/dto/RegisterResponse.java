@@ -1,5 +1,10 @@
 package com.payflow.auth.dto;
 
-/** Placeholder generated from FILE-IMPLEMENTATION-MAP.md. Implement only when its roadmap step is approved. */
-public class RegisterResponse {
+import java.util.UUID;
+
+public record RegisterResponse(
+        UUID userId,
+        UUID walletId,
+        String status
+) {
 }

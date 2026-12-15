@@ -5,3 +5,9 @@
 **/target/
 **/build/
 *.log
+# Local secrets and RSA keys
+/secrets/
+*.pem
+.env
+.env.*
+!.env.example

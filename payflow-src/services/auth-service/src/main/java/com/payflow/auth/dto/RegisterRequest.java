@@ -1,5 +1,18 @@
 package com.payflow.auth.dto;
 
-/** Placeholder generated from FILE-IMPLEMENTATION-MAP.md. Implement only when its roadmap step is approved. */
-public class RegisterRequest {
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+
+public record RegisterRequest(
+
+        @NotBlank(message = "Email is required")
+        @Email(message = "Invalid email format")
+        String email,
+
+        @NotBlank(message = "Password is required")
+        @Size(min = 8, max = 72, message = "Password must be between 8 and 72 characters")
+        String password
+
+) {
 }

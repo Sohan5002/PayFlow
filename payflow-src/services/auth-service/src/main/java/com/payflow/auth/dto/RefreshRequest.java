@@ -1,5 +1,11 @@
 package com.payflow.auth.dto;
 
-/** Placeholder generated from FILE-IMPLEMENTATION-MAP.md. Implement only when its roadmap step is approved. */
-public class RefreshRequest {
+import jakarta.validation.constraints.NotBlank;
+
+public record RefreshRequest(
+
+        @NotBlank(message = "Refresh token is required")
+        String refreshToken
+
+) {
 }

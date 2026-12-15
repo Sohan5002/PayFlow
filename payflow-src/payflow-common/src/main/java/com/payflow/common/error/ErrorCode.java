@@ -1,10 +1,7 @@
 package com.payflow.common.error;
 
 /**
- * Machine-readable error codes returned in {@link ErrorResponse#code()}.
- *
- * <p>Only codes that every service needs are defined here. Domain codes (for example insufficient
- * funds) are added by the module that introduces the rule.
+ * Machine-readable error codes returned in ErrorResponse.
  */
 public enum ErrorCode {
     VALIDATION_FAILED,
@@ -12,5 +9,7 @@ public enum ErrorCode {
     NOT_FOUND,
     METHOD_NOT_ALLOWED,
     UNSUPPORTED_MEDIA_TYPE,
-    INTERNAL_ERROR
+    UNAUTHORIZED,
+    ACCOUNT_NOT_ACTIVE,
+    CONFLICT, INTERNAL_ERROR
 }

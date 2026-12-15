@@ -1,5 +1,14 @@
 package com.payflow.auth.dto;
 
-/** Placeholder generated from FILE-IMPLEMENTATION-MAP.md. Implement only when its roadmap step is approved. */
-public class ServiceTokenRequest {
+import jakarta.validation.constraints.NotBlank;
+
+public record ServiceTokenRequest(
+
+        @NotBlank(message = "Client ID is required")
+        String clientId,
+
+        @NotBlank(message = "Client secret is required")
+        String clientSecret
+
+) {
 }

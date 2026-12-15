@@ -1,0 +1,7 @@
+POST http://localhost:8081/api/v1/auth/register
+Content-Type: application/json
+
+{
+  "email": "testuser1@payflow.com",
+  "password": "PayflowTest@123"
+}
