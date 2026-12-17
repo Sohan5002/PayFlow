@@ -11,3 +11,12 @@ spring:
 
 server:
   port: ${SERVER_PORT:8082}
+
+payflow:
+  auth:
+    issuer: ${AUTH_JWT_ISSUER:payflow-auth}
+    audience: ${AUTH_JWT_AUDIENCE:payflow-api}
+
+  security:
+    jwt:
+      public-key-path: ${PAYFLOW_JWT_PUBLIC_KEY_PATH:../secrets/public.pem}

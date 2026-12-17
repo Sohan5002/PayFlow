@@ -30,3 +30,7 @@ logging:
   structured:
     format:
       console: ecs
+payflow:
+  security:
+    jwt:
+      public-key-path: ${PAYFLOW_JWT_PUBLIC_KEY_PATH:../secrets/public.pem}

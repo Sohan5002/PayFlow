@@ -1,5 +1,15 @@
+
 package com.payflow.wallet.repository;
 
-/** Placeholder generated from FILE-IMPLEMENTATION-MAP.md. Implement only when its roadmap step is approved. */
-public interface WalletCreditRepository {
+import java.util.Optional;
+import java.util.UUID;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import com.payflow.wallet.entity.WalletCredit;
+
+public interface WalletCreditRepository
+        extends JpaRepository<WalletCredit, UUID> {
+
+    Optional<WalletCredit> findByTransferId(UUID transferId);
 }

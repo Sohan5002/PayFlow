@@ -70,7 +70,7 @@ public class RefreshTokenService {
         String tokenHash = hashToken(rawToken);
 
         Optional<RefreshToken> optionalToken =
-                refreshTokenRepository.findByTokenHash(tokenHash);
+                refreshTokenRepository.findByTokenHashForUpdate(tokenHash);
 
         if (optionalToken.isEmpty()) {
             return Optional.empty();

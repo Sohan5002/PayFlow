@@ -10,7 +10,7 @@ spring:
     username: ${AUTH_DB_USERNAME:auth_app}
     password: ${AUTH_DB_APP_PASSWORD:}
 
-server:
+serv12er:
   port: ${SERVER_PORT:8081}
 
 payflow:
@@ -19,3 +19,7 @@ payflow:
     audience: ${AUTH_JWT_AUDIENCE:payflow-api}
     access-token-expiry-seconds: ${AUTH_ACCESS_TOKEN_EXPIRY_SECONDS:900}
     refresh-token-expiry-seconds: ${AUTH_REFRESH_TOKEN_EXPIRY_SECONDS:604800}
+payflow:
+  security:
+    jwt:
+      public-key-path: ${PAYFLOW_JWT_PUBLIC_KEY_PATH:../secrets/public.pem}
